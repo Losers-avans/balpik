@@ -2,7 +2,8 @@
 
 MusicPlayer::MusicPlayer(Buzzer& bgmBuzzer, Buzzer& sfxBuzzer)
     : _bgm(bgmBuzzer), _sfx(sfxBuzzer), 
-      _bgmPlaying(false), _sfxPlaying(false) {
+      _bgmMldy(nullptr), _bgmLen(0), _bgmIdx(0), _bgmNoteStart(0), _bgmPlaying(false), _bgmLoop(false),
+      _sfxMldy(nullptr), _sfxLen(0), _sfxIdx(0), _sfxNoteStart(0), _sfxPlaying(false) {
 }
 
 void MusicPlayer::begin() {

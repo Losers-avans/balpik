@@ -1,4 +1,5 @@
 #include "Buzzer.h"
+#include <string.h>
 
 // Helper to enable GPIO clocks dynamically
 static void enable_gpio_clock(GPIO_TypeDef* port) {
@@ -20,6 +21,7 @@ static void enable_tim_clock(TIM_TypeDef* tim) {
 
 Buzzer::Buzzer(TIM_TypeDef* tim, uint32_t channel, GPIO_TypeDef* port, uint16_t pin, uint8_t af)
     : _tim(tim), _channel(channel), _port(port), _pin(pin), _af(af) {
+    memset(&htim, 0, sizeof(htim));
 }
 
 void Buzzer::begin() {
