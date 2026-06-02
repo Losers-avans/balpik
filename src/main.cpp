@@ -126,6 +126,13 @@ Note gameBGM[] = {
             {800, 50}, {700, 50}, {600, 50}, {500, 50}, {450, 50}, {400, 50}, {300, 50}
         };
 
+        Note walkSfx[] = {
+            {200, 10}, {0, 90}, {160, 10}, {0, 90}
+        };
+
+        Note victorySfx[] = {
+           {392, 120}, {0, 20}, {523, 120}, {0, 20}, {659, 120}, {0, 20}, {784, 120}, {0, 20}, {1047, 500}
+        };
 
         //achtergond muziek starten
         player.playMusic(gameBGM, sizeof(gameBGM)/sizeof(gameBGM[0]), true);
@@ -137,8 +144,8 @@ Note gameBGM[] = {
             player.update();
 
             // Play the sound effect every 4 seconds to test
-            if (HAL_GetTick() - last_sfx_time > 4000) {
-                player.playSFX(jumpSfx, sizeof(jumpSfx)/sizeof(jumpSfx[0]));
+            if (HAL_GetTick() - last_sfx_time > 1000) {
+                player.playSFX(victorySfx, sizeof(victorySfx)/sizeof(victorySfx[0]));
                 last_sfx_time = HAL_GetTick();
             }
         }
