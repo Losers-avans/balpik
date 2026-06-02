@@ -16,11 +16,12 @@ static void enable_tim_clock(TIM_TypeDef* tim) {
     else if (tim == TIM2) __HAL_RCC_TIM2_CLK_ENABLE();
     else if (tim == TIM3) __HAL_RCC_TIM3_CLK_ENABLE();
     else if (tim == TIM14) __HAL_RCC_TIM14_CLK_ENABLE();
+    else if (tim == TIM15) __HAL_RCC_TIM15_CLK_ENABLE();
     // Add more if needed
 }
 
-Buzzer::Buzzer(TIM_TypeDef* tim, uint32_t channel, GPIO_TypeDef* port, uint16_t pin, uint8_t af)
-    : _tim(tim), _channel(channel), _port(port), _pin(pin), _af(af) {
+Buzzer::Buzzer(TIM_TypeDef* tim, uint32_t channel, GPIO_TypeDef* port, uint16_t pin, uint8_t af, bool isComplementary)
+    : _tim(tim), _channel(channel), _port(port), _pin(pin), _af(af), _isComplementary(isComplementary) {
     memset(&htim, 0, sizeof(htim));
 }
 
@@ -69,9 +70,17 @@ void Buzzer::setFrequency(uint32_t freq) {
     __HAL_TIM_SET_COUNTER(&htim, 0);
     
     HAL_TIM_GenerateEvent(&htim, TIM_EVENTSOURCE_UPDATE);
-    HAL_TIM_PWM_Start(&htim, _channel);
+    if (_isComplementary) {
+        HAL_TIMEx_PWMN_Start(&htim, _channel);
+    } else {
+        HAL_TIM_PWM_Start(&htim, _channel);
+    }
 }
 
 void Buzzer::stop() {
-    HAL_TIM_PWM_Stop(&htim, _channel);
+    if (_isComplementary) {
+        HAL_TIMEx_PWMN_Stop(&htim, _channel);
+    } else {
+        HAL_TIM_PWM_Stop(&htim, _channel);
+    }
 }

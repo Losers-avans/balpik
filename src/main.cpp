@@ -32,11 +32,11 @@ extern "C" {
         HAL_Init();
         SystemClock_Config_48MHz();
         
-        // Buzzer 1 for Music (PA5 / TIM2 CH1)
-        Buzzer musicBuzzer(TIM2, TIM_CHANNEL_1, GPIOA, GPIO_PIN_5, GPIO_AF2_TIM2);
+        // Buzzer 1 for Music (PA0 / TIM2 CH1)
+        Buzzer musicBuzzer(TIM2, TIM_CHANNEL_1, GPIOA, GPIO_PIN_0, GPIO_AF2_TIM2);
         
-        // Buzzer 2 for SFX (PA6 / TIM3 CH1)
-        Buzzer sfxBuzzer(TIM3, TIM_CHANNEL_1, GPIOA, GPIO_PIN_6, GPIO_AF1_TIM3);
+        // Buzzer 2 for SFX (PA1 / TIM15 CH1N)
+        Buzzer sfxBuzzer(TIM15, TIM_CHANNEL_1, GPIOA, GPIO_PIN_1, GPIO_AF5_TIM15, true);
 
         MusicPlayer player(musicBuzzer, sfxBuzzer);
         player.begin();
